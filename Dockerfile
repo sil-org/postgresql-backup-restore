@@ -1,4 +1,4 @@
-FROM python:3.12-alpine3.21
+FROM python:3.12-alpine3.23
 
 ARG GITHUB_REF_NAME=unknown
 ARG GITHUB_SHA=unknown
@@ -10,7 +10,7 @@ RUN <<EOF
   apk add --no-cache \
     bash \
     curl \
-    postgresql17-client \
+    postgresql18-client \
     py3-pip
 
   curl -sL https://sentry.io/get-cli/ | bash
