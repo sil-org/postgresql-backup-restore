@@ -62,7 +62,7 @@ This image is built automatically to GitHub Packages (GHCR)
 You'll need [Docker](https://www.docker.com/get-docker), [Docker Compose](https://docs.docker.com/compose/install/), and [Make](https://www.gnu.org/software/make/).
 
 1. Copy `local.env.dist` to `local.env`.
-2. Edit `local.env` to supply values for the variables.
+2. Edit `local.env` to supply values for the variables. Remove credentials when you are finished.
 3. Ensure you have a `gz` dump in your S3 bucket to be used for testing.  A test database is provided as part of this project in the `test` folder. You can copy it to S3 as follows:
 * `aws s3 cp test/world.sql.gz  ${S3_BUCKET}/world.sql.gz`
 4. `make db`  # creates the Postgres DB server
@@ -80,3 +80,4 @@ You'll need [Docker](https://www.docker.com/get-docker), [Docker Compose](https:
 16. `docker volume rm <volumeID>`  # remove the data volume
 17. `docker images`  # list existing images
 18. `docker image rm <imageID ...>`  # remove images no longer needed
+19. `rm local.env` # remove credentials
